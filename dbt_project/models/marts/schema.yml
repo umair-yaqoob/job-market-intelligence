@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: fct_job_postings
+    description: "One row per job posting with enriched role categories. Primary fact table."
+    columns:
+      - name: job_id
+        tests:
+          - unique
+          - not_null
+      - name: source
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["remoteok", "weworkremotely"]
+      - name: role_category
+        tests:
+          - not_null
+
+  - name: dim_skills
+    description: "Skill demand ranking — how many postings mention each skill."
+    columns:
+      - name: skill
+        tests:
+          - unique
+          - not_null
+      - name: total_postings
+        tests:
+          - not_null
+
+  - name: fct_company_hiring
+    description: "One row per company with hiring activity and salary stats."
+    columns:
+      - name: company
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_salary_insights
+    description: "Salary distribution by role category (postings with salary data only)."
+    columns:
+      - name: role_category
+        tests:
+          - unique
+          - not_null

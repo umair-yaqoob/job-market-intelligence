@@ -1,0 +1,12 @@
+job_market_intelligence:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      port: 5433
+      user: analyst
+      password: analyst123
+      dbname: jobmarket_db
+      schema: marts
+      threads: 4
